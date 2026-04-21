@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.example.demo.Home.dtos.UserDTO;
 import com.example.demo.Home.repositories.UserRepo;
 
 import jakarta.transaction.Transactional;
@@ -19,13 +20,25 @@ public class UserService {
     private UserRepo ur;
 
     private BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-
+    
     @Transactional
-    public void registerUser(User user) {
-        String encodedPassword = encoder.encode(user.getPassword());
-        user.setPassword(encodedPassword);
+    public void registerUser(UserDTO dto) {
+        User user = new User();
+        
+        user.setFirstName(dto.getFirstName());
+        user.setLastName(dto.getLastName());
+        user.setUsername(dto.getUsername());
+        user.setAddress(dto.getAddress());
+        user.setPhone(dto.getPhone());
+        
+        user.setPassword(encoder.encode(dto.getPassword()));
+       
+        user.setRole("USER"); 
+        
         ur.save(user);
     }
+    
+    
     public User login(String username, String rawPassword) {
         User user = ur.findByUsername(username);
         if (user != null && encoder.matches(rawPassword, user.getPassword())) {
@@ -45,11 +58,5 @@ public class UserService {
     public void saveUser(User user) {
         ur.save(user);
     }
-//    public boolean checkLogin(String username, String rawPassword) {
-//        User user = ur.findByUsername(username);
-//        if (user != null) {
-//            return encoder.matches(rawPassword, user.getPassword());
-//        }
-//        return false;
-//    }
+
 }
