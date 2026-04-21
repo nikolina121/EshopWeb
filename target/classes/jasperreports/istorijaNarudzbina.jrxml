@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_A4" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="76e6dd88-3789-4f59-ac5f-2bc7b712ca91">
+	<parameter name="imeKorisnika" class="java.lang.String"/>
+	<parameter name="prezimeKorisnika" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="id" class="java.lang.Integer"/>
+	<field name="orderDate" class="java.sql.Timestamp"/>
+	<field name="totalPrice" class="java.math.BigDecimal"/>
+	<variable name="ukupnaSuma" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{totalPrice}]]></variableExpression>
+	</variable>
+	<variable name="brojNarudzbina" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{id}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="85" splitType="Stretch">
+			<textField>
+				<reportElement x="80" y="3" width="430" height="79" uuid="5f5839dd-1ea7-4465-bc83-f9559cde3421"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Istorija kupovine\n\n" +$P{imeKorisnika}+" "+ $P{prezimeKorisnika}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="60" y="0" width="140" height="61" uuid="c5a58313-c3c9-497c-91f3-c3f4eed7e6d1"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[ID narudzbine]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="340" y="0" width="140" height="61" backcolor="#1BCBF2" uuid="b3f81c13-273e-492c-8266-95e14fe961c0"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Datum narucivanja]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="200" y="0" width="140" height="61" backcolor="#1BCBF2" uuid="0efd5f09-173c-4aed-93f9-912adc238c5c"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Iznos]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="60" y="0" width="140" height="20" uuid="aa0fe337-ed53-4e2f-b937-4b32e4f34e1c">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6d3bc0eb-2ec5-466b-9d4b-51e519817c84"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="200" y="0" width="140" height="20" uuid="e9a53977-f874-4794-9e82-f376945bc6be">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4960603e-5e0d-4d6f-bdde-2f6a75c28540"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{totalPrice}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd.MM.yyyy. HH:mm">
+				<reportElement x="340" y="0" width="140" height="20" uuid="c4f33482-d9ba-4566-865c-ae242d7f1e84">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f7045c40-82f1-4f51-9141-e9f094d22e68"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{orderDate}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="31" splitType="Stretch">
+			<textField>
+				<reportElement x="227" y="0" width="100" height="30" uuid="1cff04de-e695-4304-82f8-b9aa2b7562e2"/>
+				<textFieldExpression><![CDATA[$V{PAGE_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="62" splitType="Stretch">
+			<textField>
+				<reportElement x="300" y="20" width="110" height="20" uuid="65afb67b-baf7-4ecc-890a-dcaf70474a45"/>
+				<textFieldExpression><![CDATA[$V{ukupnaSuma}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="300" y="40" width="110" height="19" uuid="2503350f-04ce-467b-944a-f941071f20ec"/>
+				<textFieldExpression><![CDATA[$V{brojNarudzbina}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="180" y="20" width="120" height="20" uuid="1fc8079f-fc8f-4360-bb8b-b082a8a6816e"/>
+				<text><![CDATA[Ukupan Trosak]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="180" y="40" width="120" height="19" uuid="64c8d3e9-f23d-4349-9722-bd80b1c3a422"/>
+				<text><![CDATA[Ukupan broj porudzbina]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>
